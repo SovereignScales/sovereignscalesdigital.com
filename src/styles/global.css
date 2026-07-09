@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/600-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@theme {
+  /* Brand palette, from projects/agency-rebrand/brand-guidelines.md */
+  --color-navy-deep: #0b1550;
+  --color-navy-black: #050a1f;
+  --color-royal: #1e3a8a;
+  --color-periwinkle: #4f6fe0;
+  --color-gold: #f0a94e;
+  --color-gold-soft: #f8faff;
+  --color-offwhite: #f5f6fa;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(11, 21, 80, 0.06), 0 8px 24px -8px rgba(11, 21, 80, 0.18);
+  --shadow-card-lg: 0 4px 12px rgba(11, 21, 80, 0.08), 0 24px 48px -16px rgba(11, 21, 80, 0.28);
+  --shadow-gold: 0 8px 24px -6px rgba(240, 169, 78, 0.45);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --animate-star-twinkle: star-twinkle 4s ease-in-out infinite;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-navy-black);
+    background-color: var(--color-offwhite);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-navy-black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .night-sky-gradient {
+    background: linear-gradient(180deg, var(--color-navy-black) 0%, var(--color-navy-deep) 45%, var(--color-royal) 85%, var(--color-periwinkle) 130%);
+  }
+
+  .night-sky-gradient-soft {
+    background: linear-gradient(160deg, var(--color-navy-deep) 0%, var(--color-royal) 70%, var(--color-periwinkle) 130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

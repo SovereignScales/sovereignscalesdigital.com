@@ -1,0 +1,60 @@
+---
+const trades = [
+  'HVAC',
+  'Plumbing',
+  'Electrical',
+  'Roofing',
+  'Landscaping',
+  'Painting',
+  'General Contracting',
+];
+---
+
+<section class="bg-white py-24 md:py-32">
+  <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+      <div>
+        <h2 class="font-display text-3xl font-semibold leading-tight text-navy-black sm:text-4xl">
+          Built for trade contractors, not everyone with a business card.
+        </h2>
+
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-navy-black/65">
+          TradeStar Peaks is not a generic marketing agency selling the same website package to restaurants, gyms, coaches, and contractors. We focus on local trade companies because the problem is specific. Missed calls, slow follow up, weak review flow, and messy lead tracking cost real booked jobs.
+        </p>
+
+        <div class="mt-8 flex gap-2.5 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+          {trades.map((trade) => (
+            <span class="shrink-0 snap-start rounded-full border border-navy-black/10 bg-offwhite px-4 py-2 text-sm font-medium text-navy-black/70">
+              {trade}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div class="relative rounded-2xl border border-navy-black/[0.06] bg-offwhite p-8 shadow-[0_4px_16px_-6px_rgba(11,21,80,0.1)]">
+        <div class="absolute -top-3 left-8 rounded-full bg-gold px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-navy-black shadow-[0_4px_10px_-2px_rgba(240,169,78,0.5)]">
+          Small team, not a call center
+        </div>
+
+        <div class="flex -space-x-3">
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-periwinkle to-royal font-display text-xl font-semibold text-white shadow-[0_4px_12px_-2px_rgba(30,58,138,0.4)] ring-4 ring-offwhite">
+            X
+          </span>
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-royal to-navy-deep font-display text-xl font-semibold text-white shadow-[0_4px_12px_-2px_rgba(30,58,138,0.4)] ring-4 ring-offwhite">
+            K
+          </span>
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-gold to-[#d98f34] font-display text-xl font-semibold text-navy-black shadow-[0_4px_12px_-2px_rgba(30,58,138,0.4)] ring-4 ring-offwhite">
+            A
+          </span>
+        </div>
+
+        <p class="mt-6 font-display text-lg font-medium leading-snug text-navy-black">
+          Three of us, not a call center. We build every free preview ourselves and pick up the phone ourselves too.
+        </p>
+        <p class="mt-3 text-[0.95rem] leading-relaxed text-navy-black/60">
+          No outsourced call center, no account rep hand-off, no template and forget process. When you call, you're talking to the actual team running your account.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

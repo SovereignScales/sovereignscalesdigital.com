@@ -1,0 +1,93 @@
+---
+const faqs = [
+  {
+    q: 'I already have a website. Do I still need this?',
+    a: 'Maybe, maybe not. The point is not to sell you a website just because you already have one. The bigger question is whether your current site helps you respond fast, capture missed calls, request reviews, and keep leads organized. If your website looks fine but leads still fall through the cracks, the automation retainer is where the value is.',
+  },
+  {
+    q: 'I do not have time to learn new software. Is this going to be another thing I have to manage?',
+    a: 'No. The system is built to keep things simple. You do not need to become a software person. The goal is to make missed calls, new leads, reviews, and follow ups easier to handle, not add another complicated dashboard to your day.',
+  },
+  {
+    q: 'What if this does not get me more calls?',
+    a: 'We cannot honestly promise a specific number of new calls before working with real traffic and real market data. What we can do is fix the follow up side first. If calls, forms, or reviews are being missed because the process is slow or scattered, this system is built to tighten that up. Any future result claims will be based on real client data, not guesses.',
+  },
+  {
+    q: 'Why is this cheaper than a bigger agency?',
+    a: 'Because we are a small, three person team opening our first founding client spots. This is not cheap because it is low effort. It is priced this way because we are proving the system, building early case studies, and keeping the offer focused. Bigger agencies often charge more because of larger teams, overhead, broad services, and account management layers. We are keeping this narrow: website preview, trade contractor automation, follow up, reviews, CRM inbox, and monthly reporting.',
+  },
+  {
+    q: 'What happens after the free preview if I say no?',
+    a: 'Nothing weird. No pressure, no invoice, no awkward long term pitch. We show you the preview, walk you through how the system would work, and you decide if it makes sense. If it is not a fit, you can say no and move on.',
+  },
+];
+---
+
+<section id="faq" class="bg-offwhite py-24 md:py-32">
+  <div class="mx-auto max-w-3xl px-6 sm:px-8 lg:px-12">
+    <h2 class="font-display text-3xl font-semibold leading-tight text-navy-black sm:text-4xl">
+      Questions worth answering straight.
+    </h2>
+
+    <div class="mt-10 divide-y divide-navy-black/[0.08] rounded-2xl border border-navy-black/[0.07] bg-white shadow-[0_2px_10px_-4px_rgba(11,21,80,0.08)]">
+      {faqs.map((item, i) => (
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors duration-150 ease-out hover:bg-navy-black/[0.02] focus-visible:bg-navy-black/[0.02] sm:px-7"
+            aria-expanded="false"
+            aria-controls={`faq-panel-${i}`}
+          >
+            <span class="font-display text-base font-semibold text-navy-black sm:text-lg">{item.q}</span>
+            <svg
+              class="faq-chevron h-5 w-5 shrink-0 text-navy-black/40 transition-transform duration-200 ease-out"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id={`faq-panel-${i}`} class="faq-panel grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]">
+            <div class="min-h-0">
+              <div class="px-6 pb-6 sm:px-7">
+                <p class="text-[0.95rem] leading-relaxed text-navy-black/65">{item.a}</p>
+                {item.note && (
+                  <p class="mt-3 rounded-lg border border-dashed border-navy-black/15 bg-offwhite px-4 py-3 text-sm leading-relaxed text-navy-black/50">
+                    {item.note}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const items = document.querySelectorAll('.faq-item');
+
+  items.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    const panel = item.querySelector('.faq-panel');
+    const chevron = item.querySelector('.faq-chevron');
+
+    trigger?.addEventListener('click', () => {
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      items.forEach((other) => {
+        if (other !== item) {
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-panel')?.classList.remove('grid-rows-[1fr]');
+          other.querySelector('.faq-panel')?.classList.add('grid-rows-[0fr]');
+          other.querySelector('.faq-chevron')?.classList.remove('rotate-180');
+        }
+      });
+
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+      panel?.classList.toggle('grid-rows-[0fr]', isOpen);
+      panel?.classList.toggle('grid-rows-[1fr]', !isOpen);
+      chevron?.classList.toggle('rotate-180', !isOpen);
+    });
+  });
+</script>

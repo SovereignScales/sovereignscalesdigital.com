@@ -1,0 +1,94 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const cards = [
+  {
+    icon: 'ph:phone-x',
+    name: 'Missed Call Text Back',
+    line: 'When a call gets missed, the system sends a fast text so the homeowner does not move on to the next contractor.',
+    span: 'md:col-span-2',
+    tone: 'dark',
+  },
+  {
+    icon: 'ph:lightning',
+    name: 'Instant Lead Response',
+    line: 'New form leads get a quick text response while the customer is still thinking about the problem.',
+    span: 'md:col-span-1',
+    tone: 'light',
+  },
+  {
+    icon: 'ph:star',
+    name: 'Automated Review Requests',
+    line: 'After the job is done, customers get a simple review request without you having to remember one more thing.',
+    span: 'md:col-span-1',
+    tone: 'light',
+  },
+  {
+    icon: 'ph:chats-circle',
+    name: 'CRM Inbox',
+    line: 'Calls, texts, form leads, and follow ups stay in one place instead of getting scattered across your phone.',
+    span: 'md:col-span-1',
+    tone: 'light',
+  },
+  {
+    icon: 'ph:chart-line-up',
+    name: 'Monthly Report',
+    line: 'Each month, you get a clear look at leads, reviews, and follow up activity without digging through software yourself.',
+    span: 'md:col-span-1',
+    tone: 'gold',
+  },
+];
+---
+
+<section id="included" class="bg-offwhite py-24 md:py-32">
+  <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <h2 class="max-w-2xl font-display text-3xl font-semibold leading-tight text-navy-black sm:text-4xl">
+      Here's what's actually running behind the scenes.
+    </h2>
+
+    <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {cards.map((card) => (
+        <div
+          class:list={[
+            'group relative overflow-hidden rounded-2xl p-7 transition-all duration-200 ease-out hover:-translate-y-1',
+            card.span,
+            card.tone === 'dark' &&
+              'night-sky-gradient-soft shadow-[0_8px_24px_-8px_rgba(11,21,80,0.4)] hover:shadow-[0_16px_36px_-10px_rgba(11,21,80,0.5)]',
+            card.tone === 'gold' &&
+              'bg-gradient-to-br from-gold/15 to-gold/5 shadow-[0_4px_16px_-6px_rgba(240,169,78,0.35)] hover:shadow-[0_10px_28px_-8px_rgba(240,169,78,0.45)]',
+            card.tone === 'light' &&
+              'bg-white shadow-[0_2px_8px_-2px_rgba(11,21,80,0.08)] hover:shadow-[0_12px_28px_-8px_rgba(11,21,80,0.18)]',
+          ]}
+        >
+          <span
+            class:list={[
+              'inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 ease-out group-hover:scale-105',
+              card.tone === 'dark' && 'bg-white/10 text-white',
+              card.tone === 'gold' && 'bg-gold/25 text-[#8a5a1e]',
+              card.tone === 'light' && 'bg-royal/8 text-royal',
+            ]}
+          >
+            <Icon name={card.icon} class="h-5 w-5" />
+          </span>
+
+          <h3
+            class:list={[
+              'mt-5 font-display text-lg font-semibold',
+              card.tone === 'dark' ? 'text-white' : 'text-navy-black',
+            ]}
+          >
+            {card.name}
+          </h3>
+          <p
+            class:list={[
+              'mt-2 text-[0.95rem] leading-relaxed',
+              card.tone === 'dark' ? 'text-white/65' : 'text-navy-black/60',
+            ]}
+          >
+            {card.line}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

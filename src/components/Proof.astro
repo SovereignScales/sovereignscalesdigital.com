@@ -1,0 +1,35 @@
+---
+const slots = [1, 2, 3];
+---
+
+<section class="bg-offwhite py-24 md:py-32">
+  <div class="mx-auto max-w-3xl px-6 text-center sm:px-8 lg:px-12">
+    <h2 class="font-display text-3xl font-semibold leading-tight text-navy-black sm:text-4xl">
+      No fake reviews. No inflated numbers. Just a real founding offer.
+    </h2>
+
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-navy-black/65">
+      We are a brand new company, so we are not going to pretend we have dozens of client wins, fake testimonials, or made up lead numbers. The system is built, tested internally, and ready to be shown live. The honest proof right now is the working demo, the free preview, and the fact that you do not pay for the retainer until you have seen how it works.
+    </p>
+
+    <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-navy-black/65">
+      Because we are opening the first client spots, the first 3 founding retainer clients get the lower monthly rate. These spots are for contractors who are willing to get in early while we prove out the system with real businesses.
+    </p>
+
+    <div class="mt-12 flex items-center justify-center gap-4 sm:gap-6">
+      {slots.map((n) => (
+        <div class="flex flex-col items-center gap-2">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-gold/50 font-display text-lg font-semibold text-navy-black/70">
+            {n}
+          </span>
+          <span class="text-xs font-medium uppercase tracking-wide text-navy-black/40">Open</span>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 text-sm font-medium text-navy-black/45">3 founding slots at $150/mo, before it reverts to $200/mo</p>
+
+    <p class="mx-auto mt-8 max-w-lg rounded-lg border border-dashed border-navy-black/15 bg-white px-5 py-4 text-sm leading-relaxed text-navy-black/50">
+      Real client results, review gains, and lead follow up numbers will go here after we have signed clients and have data worth showing.
+    </p>
+  </div>
+</section>

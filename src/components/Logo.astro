@@ -1,0 +1,30 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+  class?: string;
+}
+
+const { variant = 'dark', class: className = '' } = Astro.props;
+const wordmarkColor = variant === 'light' ? 'text-white' : 'text-navy-black';
+const subColor = variant === 'light' ? 'text-white/60' : 'text-navy-black/50';
+---
+
+<a
+  href="/"
+  class={`group inline-flex items-center gap-2.5 transition-transform duration-150 ease-out active:scale-[0.98] ${className}`}
+  aria-label="TradeStar Peaks, Marketing for Trade Companies, home"
+>
+  <span class="relative flex h-10 w-10 shrink-0 items-center justify-center transition-transform duration-200 ease-out group-hover:scale-105">
+    <img
+      src="/images/logo-mark.png"
+      alt=""
+      class="h-full w-full object-contain drop-shadow-[0_2px_6px_rgba(11,21,80,0.35)]"
+      width="1561"
+      height="1072"
+    />
+  </span>
+  <span class="flex flex-col leading-none">
+    <span class={`font-display text-[1.05rem] font-semibold tracking-tight ${wordmarkColor}`}>TradeStar Peaks</span>
+    <span class={`text-[0.6rem] font-medium uppercase tracking-[0.1em] ${subColor}`}>Marketing for Trade Companies</span>
+  </span>
+</a>

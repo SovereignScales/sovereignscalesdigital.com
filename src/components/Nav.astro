@@ -1,0 +1,125 @@
+---
+import Logo from './Logo.astro';
+import { Icon } from 'astro-icon/components';
+
+const links = [
+  { href: '#mechanism', label: 'How It Works' },
+  { href: '#included', label: "What's Included" },
+  { href: '#pricing', label: 'Founding Pricing' },
+];
+
+const phone = '+18144984881';
+const phoneDisplay = '(814) 498-4881';
+---
+
+<header class="sticky top-0 z-50">
+  <div class="bg-navy-deep">
+    <div class="mx-auto flex h-9 max-w-7xl items-center justify-center gap-2 px-6 sm:px-8 lg:justify-end lg:px-12">
+      <Icon name="ph:phone" class="h-3.5 w-3.5 text-white/60" />
+      <a
+        href={`tel:${phone}`}
+        class="text-[0.8rem] font-medium text-white/80 transition-colors duration-150 ease-out hover:text-gold"
+      >
+        Questions? Call us: {phoneDisplay}
+      </a>
+    </div>
+  </div>
+
+  <nav class="mx-auto flex h-[72px] max-w-7xl items-center justify-between border-b border-navy-black/[0.06] bg-offwhite/85 px-6 backdrop-blur-md sm:px-8 lg:px-12" aria-label="Primary">
+    <Logo variant="dark" />
+
+    <div class="hidden items-center gap-9 lg:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="text-[0.95rem] font-medium text-navy-black/75 transition-colors duration-150 ease-out hover:text-royal focus-visible:text-royal"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="#contact"
+        class="hidden rounded-full bg-gradient-to-b from-gold to-[#d98f34] px-5 py-2.5 text-sm font-semibold text-navy-black shadow-[0_4px_14px_-4px_rgba(240,169,78,0.55)] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-4px_rgba(240,169,78,0.65)] active:translate-y-0 active:scale-[0.97] lg:inline-block"
+      >
+        See My Free Preview
+      </a>
+
+      <button
+        id="nav-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-navy-black transition-colors duration-150 ease-out hover:bg-navy-black/5 active:scale-95 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle menu"
+      >
+        <svg id="icon-open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="grid grid-rows-[0fr] overflow-hidden border-t border-navy-black/[0.06] bg-offwhite transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] lg:hidden"
+  >
+    <div class="min-h-0">
+      <div class="flex flex-col gap-1 px-6 py-4">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-lg px-3 py-3 text-base font-medium text-navy-black/80 transition-colors duration-150 ease-out hover:bg-navy-black/5 hover:text-royal"
+            data-nav-link
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href="#contact"
+          data-nav-link
+          class="mt-2 rounded-full bg-gradient-to-b from-gold to-[#d98f34] px-5 py-3 text-center text-sm font-semibold text-navy-black shadow-[0_4px_14px_-4px_rgba(240,169,78,0.55)] transition-transform duration-150 ease-out active:scale-[0.97]"
+        >
+          See My Free Preview
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function closeMenu() {
+    menu?.classList.remove('grid-rows-[1fr]');
+    menu?.classList.add('grid-rows-[0fr]');
+    toggle?.setAttribute('aria-expanded', 'false');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+  }
+
+  function openMenu() {
+    menu?.classList.remove('grid-rows-[0fr]');
+    menu?.classList.add('grid-rows-[1fr]');
+    toggle?.setAttribute('aria-expanded', 'true');
+    iconOpen?.classList.add('hidden');
+    iconClose?.classList.remove('hidden');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  menu?.querySelectorAll('[data-nav-link]').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+</script>
