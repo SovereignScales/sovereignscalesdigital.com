@@ -1,0 +1,145 @@
+---
+// Submits to /api/lead-capture (src/pages/api/lead-capture.ts), a serverless
+// route that upserts the contact into GHL, creates a Marketing Pipeline
+// opportunity, sends an instant acknowledgment SMS, and alerts the team.
+// Requires GHL_API_TOKEN set as a Vercel env var in production.
+---
+
+<section id="contact" class="night-sky-gradient relative overflow-hidden py-24 md:py-32">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <span class="absolute left-[15%] top-[12%] h-1 w-1 rounded-full bg-white animate-star-twinkle"></span>
+    <span class="absolute right-[20%] top-[22%] h-[3px] w-[3px] rounded-full bg-white animate-star-twinkle" style="animation-delay: 1.2s"></span>
+    <span class="absolute left-[70%] top-[8%] h-1 w-1 rounded-full bg-white animate-star-twinkle" style="animation-delay: 0.6s"></span>
+  </div>
+
+  <div class="relative mx-auto max-w-2xl px-6 sm:px-8 lg:px-12">
+    <div class="text-center">
+      <h2 class="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
+        Get your free preview
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-white/65">
+        Tell us about your business. We'll text and email you within one business day with a working preview, no obligation.
+      </p>
+    </div>
+
+    <form id="lead-form" class="mt-10 flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-card-lg sm:p-8">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-1.5">
+          <label for="name" class="text-sm font-medium text-white/80">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-gold focus:outline-none"
+            placeholder="Joe Alvarez"
+          />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="phone" class="text-sm font-medium text-white/80">Phone</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+            class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-gold focus:outline-none"
+            placeholder="(555) 555-0142"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="email" class="text-sm font-medium text-white/80">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-gold focus:outline-none"
+          placeholder="joe@yourcompany.com"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="business" class="text-sm font-medium text-white/80">Business name</label>
+        <input
+          id="business"
+          name="business"
+          type="text"
+          required
+          class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-gold focus:outline-none"
+          placeholder="Your Company"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="message" class="text-sm font-medium text-white/80">What's going on with your current site?</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="3"
+          class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-gold focus:outline-none"
+          placeholder="Optional, but it helps us build your preview faster."
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-gold to-[#d98f34] px-8 py-3.5 text-[0.95rem] font-semibold text-navy-black shadow-[0_10px_28px_-8px_rgba(240,169,78,0.6)] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(240,169,78,0.7)] active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        Send My Preview Request
+      </button>
+
+      <p id="form-status" class="hidden text-sm" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("lead-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+
+    const submitButton = form.querySelector("button[type=submit]") as HTMLButtonElement;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    status.classList.add("hidden");
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch("/api/lead-capture", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+
+      if (!res.ok || !result.ok) {
+        throw new Error(result.error || "Something went wrong.");
+      }
+
+      status.textContent =
+        "Thanks, that came through. We'll text and email you within one business day with your free preview.";
+      status.classList.remove("hidden");
+      status.classList.remove("text-red-400");
+      status.classList.add("text-gold");
+      form.reset();
+    } catch (err) {
+      status.textContent =
+        err instanceof Error ? err.message : "Something went wrong, please call or text us instead.";
+      status.classList.remove("hidden");
+      status.classList.remove("text-gold");
+      status.classList.add("text-red-400");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Send My Preview Request";
+    }
+  });
+</script>
