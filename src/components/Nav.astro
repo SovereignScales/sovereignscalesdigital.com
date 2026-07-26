@@ -3,9 +3,10 @@ import Logo from './Logo.astro';
 import { Icon } from 'astro-icon/components';
 
 const links = [
-  { href: '#mechanism', label: 'How It Works' },
-  { href: '#included', label: "What's Included" },
-  { href: '#pricing', label: 'Founding Pricing' },
+  { href: '/#mechanism', label: 'How It Works' },
+  { href: '/#included', label: "What's Included" },
+  { href: '/#pricing', label: 'Founding Pricing' },
+  { href: '/our-work', label: 'Our Work' },
 ];
 
 const phone = '+18144984881';
@@ -41,7 +42,7 @@ const phoneDisplay = '(814) 498-4881';
 
     <div class="flex items-center gap-3">
       <a
-        href="#contact"
+        href="/#contact"
         class="hidden rounded-full bg-gradient-to-b from-gold to-[#d98f34] px-5 py-2.5 text-sm font-semibold text-navy-black shadow-[0_4px_14px_-4px_rgba(240,169,78,0.55)] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-4px_rgba(240,169,78,0.65)] active:translate-y-0 active:scale-[0.97] lg:inline-block"
       >
         See My Free Preview
@@ -81,7 +82,7 @@ const phoneDisplay = '(814) 498-4881';
           </a>
         ))}
         <a
-          href="#contact"
+          href="/#contact"
           data-nav-link
           class="mt-2 rounded-full bg-gradient-to-b from-gold to-[#d98f34] px-5 py-3 text-center text-sm font-semibold text-navy-black shadow-[0_4px_14px_-4px_rgba(240,169,78,0.55)] transition-transform duration-150 ease-out active:scale-[0.97]"
         >
