@@ -1,0 +1,148 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const faqs = [
+  { q: 'Do you provide a fixed bid, or is it time and materials?', a: 'Fixed bid on everything over $10,000, based on a detailed scope walkthrough. You know the number before we start.' },
+  { q: 'Are you licensed and bonded for projects this size?', a: 'Yes, fully licensed, bonded, and insured for residential general contracting in Pennsylvania.' },
+  { q: 'How involved am I in the day to day?', a: 'As much or as little as you want. Most clients get a weekly walkthrough and photo updates.' },
+  { q: 'What\'s a realistic timeline for a full renovation?', a: 'Design and permitting usually adds 4 to 8 weeks before construction even starts. We\'ll give you the real number in the first meeting.' },
+];
+---
+
+<Layout
+  title="Anchor Point Construction Group | Ambler PA General Contractor"
+  description="Full home renovations and additions in Ambler, PA. Fixed bid pricing, licensed and bonded, real before and after project results."
+>
+<div class="ap-page bg-[#f5f4f1] text-[#211d18] antialiased">
+
+  <div class="sticky top-0 z-50">
+    <div class="bg-[#211d18] py-2 text-center text-sm font-medium text-white">
+      Planning a renovation or addition? <a href="tel:+12155550358" class="ml-1 font-semibold text-[#c9a24b] underline underline-offset-2">Call (215) 555-0358</a> for a free consult.
+    </div>
+    <nav class="flex h-[76px] items-center justify-between border-b border-black/8 bg-[#f5f4f1]/95 px-6 backdrop-blur-md sm:px-10">
+      <span class="font-display text-xl font-semibold tracking-tight">Anchor Point <span class="text-[#9a7a2e]">Construction Group</span></span>
+      <a href="tel:+12155550358" class="hidden items-center gap-2 rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold sm:inline-flex">(215) 555-0358</a>
+    </nav>
+  </div>
+
+  <section class="relative overflow-hidden bg-[#211d18] py-24 sm:py-28">
+    <div class="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#c9a24b]/12 blur-3xl"></div>
+    <div class="relative mx-auto max-w-4xl px-6 text-center sm:px-10 lg:px-12">
+      <p class="mb-5 text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-[#c9a24b]">Ambler, PA &middot; Licensed General Contractor</p>
+      <h1 class="font-display text-4xl font-semibold leading-[1.12] text-white sm:text-5xl">
+        A renovation this size<br /><span class="italic font-medium text-white/85">deserves proof, not just a promise.</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+        Drag the slider below on a real project result. Fixed bid pricing, weekly updates, and a crew that shows up when they say they will.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="mx-auto max-w-4xl px-6 sm:px-10 lg:px-12">
+      <p class="text-center text-sm font-semibold uppercase tracking-[0.14em] text-[#9a7a2e]">Primary Suite Renovation &middot; Ambler, PA</p>
+      <div class="relative mx-auto mt-6 aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-[0_8px_30px_-10px_rgba(33,29,24,0.3)]" data-compare>
+        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#e7dcc0] to-[#c9a24b]">
+          <span class="font-display text-2xl font-semibold text-[#211d18]/70">After</span>
+        </div>
+        <div data-compare-before class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#3a352c] to-[#5c5142]" style="clip-path: inset(0 50% 0 0);">
+          <span class="font-display text-2xl font-semibold text-white/70">Before</span>
+        </div>
+        <div data-compare-handle class="pointer-events-none absolute inset-y-0 w-0.5 bg-white/80" style="left: 50%;"></div>
+        <input type="range" min="0" max="100" value="50" data-compare-slider aria-label="Drag to compare before and after" class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
+      </div>
+      <p class="mt-4 text-center text-sm text-black/45">Drag left and right to compare</p>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      <h2 class="max-w-xl font-display text-3xl font-semibold leading-tight sm:text-4xl">Recent projects</h2>
+      <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3">
+        {[
+          { name: 'Full kitchen + rear addition', town: 'Ambler, PA', range: '$195k–$235k', time: '15 weeks' },
+          { name: 'Primary suite renovation', town: 'Ambler, PA', range: '$70k–$90k', time: '7 weeks' },
+          { name: 'Whole-home renovation', town: 'Blue Bell, PA', range: '$340k–$390k', time: '5.5 months' },
+        ].map((p) => (
+          <div class="rounded-2xl bg-white p-6 shadow-[0_2px_10px_-4px_rgba(33,29,24,0.1)]">
+            <div class="mb-4 h-40 rounded-xl bg-gradient-to-br from-[#c9a24b]/25 to-[#9a7a2e]/10"></div>
+            <h3 class="font-display text-lg font-semibold">{p.name}</h3>
+            <p class="mt-1 text-sm text-black/50">{p.town}</p>
+            <div class="mt-3 flex items-center justify-between text-sm font-medium text-black/70">
+              <span>{p.range}</span>
+              <span>{p.time}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="mx-auto max-w-4xl px-6 sm:px-10 lg:px-12">
+      <div class="rounded-3xl bg-[#211d18] p-8 sm:p-12">
+        <h2 class="font-display text-2xl font-semibold text-white sm:text-3xl">Get a free project consult</h2>
+        <p class="mt-2 text-white/60">We'll follow up personally, not with a form letter.</p>
+        <form data-demo-form class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto]">
+          <input required name="name" placeholder="Your name" class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-[#c9a24b]" />
+          <input required name="phone" type="tel" placeholder="Phone number" class="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-[#c9a24b]" />
+          <button type="submit" class="rounded-lg bg-[#c9a24b] px-6 py-3 text-sm font-semibold text-[#211d18] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.98]">Get My Consult</button>
+        </form>
+        <div data-demo-success class="hidden text-center">
+          <p class="font-display text-lg font-semibold text-white">Sent. That fast.</p>
+          <p class="mt-2 text-sm text-white/60">In a live build, Anchor Point would text you back right now. This is the instant lead response TradeStar Peaks wires into every Signature client site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="mx-auto max-w-3xl px-6 sm:px-10 lg:px-12">
+      <h2 class="font-display text-3xl font-semibold sm:text-4xl">Questions people actually ask</h2>
+      <div class="mt-8 divide-y divide-black/10 rounded-2xl bg-white shadow-[0_2px_10px_-4px_rgba(33,29,24,0.08)]">
+        {faqs.map((f) => (
+          <details class="group p-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-display text-lg font-semibold">
+              {f.q}
+              <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-[0.95rem] leading-relaxed text-black/60">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-black/10 bg-white py-12 text-center">
+    <p class="font-display text-lg font-semibold">Anchor Point Construction Group</p>
+    <p class="mt-1 text-sm text-black/50">Ambler, PA &middot; (215) 555-0358</p>
+    <a href="https://www.google.com/search?q=Anchor+Point+Construction+Group+Ambler+reviews" class="mt-3 inline-block text-sm font-semibold text-[#9a7a2e] underline underline-offset-2">Read our reviews on Google</a>
+    <p class="mx-auto mt-8 max-w-md text-xs text-black/35">This is a Signature Collection concept build by TradeStar Peaks, paired with Fieldstone Builders, not a real business. <a href="/our-work" class="underline">Back to Our Work</a></p>
+  </footer>
+</div>
+
+<script>
+  const slider = document.querySelector('[data-compare-slider]');
+  const before = document.querySelector('[data-compare-before]');
+  const handle = document.querySelector('[data-compare-handle]');
+
+  function update() {
+    if (!slider || !(slider instanceof HTMLInputElement)) return;
+    const val = Number(slider.value);
+    if (before instanceof HTMLElement) before.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    if (handle instanceof HTMLElement) handle.style.left = `${val}%`;
+  }
+
+  slider?.addEventListener('input', update);
+  update();
+
+  document.querySelectorAll('[data-demo-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const success = form.parentElement?.querySelector('[data-demo-success]');
+      form.classList.add('hidden');
+      success?.classList.remove('hidden');
+    });
+  });
+</script>
+</Layout>
