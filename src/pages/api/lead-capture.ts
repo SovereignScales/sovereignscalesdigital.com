@@ -101,7 +101,7 @@ export const POST: APIRoute = async ({ request }) => {
         body: JSON.stringify({
           type: "SMS",
           contactId,
-          message: `Hey ${firstName}, this is the team at TradeStar Peaks. We got your request for ${business} and we're almost finished with your free preview. You'll see it, and hear from a real person, within one business day, usually a lot sooner. Talk soon!`,
+          message: `Hey ${firstName}, this is the team at Roof Star Leads. We got your request for ${business} and we're almost finished with your free preview. You'll see it, and hear from a real person, within one business day, usually a lot sooner. Talk soon!`,
         }),
       });
     } catch (err) {
