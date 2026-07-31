@@ -1,0 +1,218 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+
+const coreCollection = [
+  {
+    href: '/our-work/ridgeline-heating-air',
+    trade: 'HVAC',
+    name: 'Ridgeline Heating & Air',
+    town: 'Willow Grove, PA',
+    blurb: 'Pain-first hero, honest pricing anchored on a real review, and a booking form that actually gets used.',
+    accent: '#e08a3e',
+  },
+  {
+    href: '/our-work/clearwater-plumbing',
+    trade: 'Plumbing',
+    name: 'Clearwater Plumbing Co.',
+    town: 'Levittown, PA',
+    blurb: 'Clean, trustworthy, and built around the two questions every plumbing lead is actually asking.',
+    accent: '#1f8a8c',
+  },
+  {
+    href: '/our-work/ferro-sons-electric',
+    trade: 'Electrical',
+    name: 'Ferro & Sons Electric',
+    town: 'Bensalem, PA',
+    blurb: 'Safety-first authority signals up top, service cards framed as the problems that actually get searched.',
+    accent: '#e0b73e',
+  },
+  {
+    href: '/our-work/stonegate-roofing',
+    trade: 'Roofing',
+    name: 'Stonegate Roofing',
+    town: 'Malvern, PA',
+    blurb: 'Storm-damage urgency in the hero, real before/after work, and a warranty section that closes objections.',
+    accent: '#b5613f',
+  },
+  {
+    href: '/our-work/greenwood-land-co',
+    trade: 'Landscaping',
+    name: 'Greenwood Land Co.',
+    town: 'Cherry Hill, NJ',
+    blurb: 'Seasonal, editorial, image-led. Built to sell a full-property relationship, not a one-off mow.',
+    accent: '#3f6b47',
+  },
+  {
+    href: '/our-work/fieldstone-builders',
+    trade: 'General Contracting',
+    name: 'Fieldstone Builders',
+    town: 'Collegeville, PA',
+    blurb: 'Portfolio-forward, built around trust and scale for a five and six figure decision.',
+    accent: '#8a6a45',
+  },
+];
+
+const signatureCollection = [
+  {
+    href: '/our-work/apex-comfort-systems',
+    trade: 'HVAC',
+    name: 'Apex Comfort Systems',
+    pairedWith: 'Ridgeline Heating & Air',
+    blurb: 'Everything Ridgeline has, plus a live emergency-slot countdown and a real-time booking ticker.',
+    accent: '#c98a3f',
+  },
+  {
+    href: '/our-work/blue-line-plumbing',
+    trade: 'Plumbing',
+    name: 'Blue Line Plumbing & Drain',
+    pairedWith: 'Clearwater Plumbing Co.',
+    blurb: 'Everything Clearwater has, plus a membership plan block with a live savings counter.',
+    accent: '#3fa0c9',
+  },
+  {
+    href: '/our-work/ironclad-roof-exteriors',
+    trade: 'Roofing',
+    name: 'Ironclad Roof & Exteriors',
+    pairedWith: 'Stonegate Roofing',
+    blurb: 'Everything Stonegate has, plus an interactive instant financing calculator built into the hero.',
+    accent: '#d9752c',
+  },
+  {
+    href: '/our-work/anchor-point-construction',
+    trade: 'General Contracting',
+    name: 'Anchor Point Construction Group',
+    pairedWith: 'Fieldstone Builders',
+    blurb: 'Everything Fieldstone has, plus a drag-to-compare before/after slider across the whole portfolio.',
+    accent: '#c9a24b',
+  },
+];
+---
+
+<Layout
+  title="Our Work | TradeStar Peaks"
+  description="See the caliber of website we build for trade and home service companies, from our standard Core build to the Signature tier with premium interactive upgrades."
+>
+  <Nav />
+  <main>
+    <section class="night-sky-gradient relative overflow-hidden py-24 md:py-32">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <span class="absolute left-[15%] top-[15%] h-1 w-1 rounded-full bg-white animate-star-twinkle"></span>
+        <span class="absolute right-[20%] top-[30%] h-[3px] w-[3px] rounded-full bg-white animate-star-twinkle" style="animation-delay: 1.2s"></span>
+        <span class="absolute left-[60%] top-[10%] h-1 w-1 rounded-full bg-white animate-star-twinkle" style="animation-delay: 0.7s"></span>
+      </div>
+      <div class="relative mx-auto max-w-4xl px-6 text-center sm:px-8 lg:px-12">
+        <p class="mb-5 text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-gold">Our Work</p>
+        <h1 class="font-display text-4xl font-semibold leading-[1.15] text-white sm:text-5xl">
+          This is the level of site your business deserves.
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
+          Six full builds below show what every TradeStar Peaks client gets. Four more show what's possible when you go Signature. Same craftsmanship floor, a very different ceiling.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-offwhite py-24 md:py-28">
+      <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-wide text-royal">Core Collection</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold leading-tight text-navy-black sm:text-4xl">
+            What every client gets.
+          </h2>
+          <p class="mt-4 text-lg leading-relaxed text-navy-black/60">
+            No stripped-down starter option here. This is the real, full standard: pain-first hero, honest pricing, real reviews, and a booking flow wired to convert.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {coreCollection.map((site) => (
+            <a
+              href={site.href}
+              class="group relative flex flex-col overflow-hidden rounded-2xl bg-white p-7 shadow-[0_2px_8px_-2px_rgba(11,21,80,0.08)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_16px_36px_-10px_rgba(11,21,80,0.22)]"
+            >
+              <span
+                class="inline-flex h-9 items-center rounded-full px-3.5 text-xs font-semibold uppercase tracking-wide text-white w-fit"
+                style={`background:${site.accent}`}
+              >
+                {site.trade}
+              </span>
+              <h3 class="mt-5 font-display text-xl font-semibold text-navy-black">{site.name}</h3>
+              <p class="mt-1 text-sm text-navy-black/45">{site.town}</p>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-navy-black/60">{site.blurb}</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-royal">
+                View the site
+                <svg class="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="night-sky-gradient-soft relative overflow-hidden py-24 md:py-28">
+      <div class="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-wide text-gold">Signature Collection</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
+            What our best clients don't have to imagine.
+          </h2>
+          <p class="mt-4 text-lg leading-relaxed text-white/70">
+            Same site, same craftsmanship, plus the premium interactive layer: live booking activity, instant quote tools, and urgency built directly into the page. Each one below is paired with its Core equivalent so you can see exactly what changes.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {signatureCollection.map((site) => (
+            <a
+              href={site.href}
+              class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:border-gold/40 hover:bg-white/[0.07]"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="inline-flex h-9 items-center rounded-full px-3.5 text-xs font-semibold uppercase tracking-wide text-navy-black w-fit"
+                  style={`background:${site.accent}`}
+                >
+                  {site.trade} · Signature
+                </span>
+                <span class="text-xs font-medium uppercase tracking-wide text-white/40">Paired with {site.pairedWith}</span>
+              </div>
+              <h3 class="mt-5 font-display text-2xl font-semibold text-white">{site.name}</h3>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-white/65">{site.blurb}</p>
+              <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold">
+                View the site
+                <svg class="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <p class="mt-10 max-w-2xl text-sm leading-relaxed text-white/40">
+          Signature builds are limited so the sites stay fast and the offer stays real. Ask on your preview call whether a Signature slot is open for your trade in your market.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-offwhite py-20 text-center">
+      <div class="mx-auto max-w-2xl px-6 sm:px-8 lg:px-12">
+        <h2 class="font-display text-3xl font-semibold text-navy-black sm:text-4xl">
+          Want to see your business built like this?
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-navy-black/60">
+          We'll build your free preview first. You see the real thing before you decide anything.
+        </p>
+        <a
+          href="/#contact"
+          class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-gold to-[#d98f34] px-7 py-3.5 text-[0.95rem] font-semibold text-navy-black shadow-[0_10px_28px_-8px_rgba(240,169,78,0.6)] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-8px_rgba(240,169,78,0.7)] active:translate-y-0 active:scale-[0.97]"
+        >
+          Get My Free Preview
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
